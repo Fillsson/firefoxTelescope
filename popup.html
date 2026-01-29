@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Firefox Telescope</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="telescope-container">
+    <div class="telescope-left">
+      <div id="telescope-tab-list"></div>
+    </div>
+    <div class="telescope-right">
+      <div id="telescope-preview"></div>
+    </div>
+    <div class="telescope-bottom">
+      <input id="telescope-search" type="text" placeholder="Search tabs... (↑↓ to navigate, Enter to select, Esc to close)" autocomplete="off" autofocus />
+    </div>
+  </div>
+  <script src="lib/fuzzysort.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

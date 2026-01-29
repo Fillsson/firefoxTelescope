@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "Firefox Telescope",
+  "version": "1.2.0",
+  "description": "Vim-telescope-like tab switcher for Firefox with fuzzy search",
+  
+  "permissions": [
+    "tabs",
+    "storage",
+    "<all_urls>",
+    "activeTab"
+  ],
+  
+  "background": {
+    "scripts": ["background.js"]
+  },
+  
+  "commands": {
+    "toggle-telescope": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F"
+      },
+      "description": "Open Firefox Telescope"
+    }
+  },
+  
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lib/fuzzysort.min.js", "content/telescope.js"],
+      "css": ["content/telescope.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
